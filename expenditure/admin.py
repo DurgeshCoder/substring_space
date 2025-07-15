@@ -35,8 +35,8 @@ class PaymentMethodAdmin(admin.ModelAdmin):
 
 @admin.register(Expense)
 class ExpenseAdmin(admin.ModelAdmin):
-    list_display = ('title', 'amount', 'category', 'vendor', 'date', 'created_by', 'description', 'invoice_link')
-    list_filter = ('category', 'vendor', ('date',DateRangeFilterBuilder()))
+    list_display = ('title', 'amount', 'category', 'vendor', 'date', 'created_by', 'invoice_link')
+    list_filter = ('category', 'vendor','created_by','paid_by', ('date',DateRangeFilterBuilder()))
     search_fields = ('title', 'description',  'vendor__name','category__name', 'created_by__username')
     readonly_fields = ('created_at', 'created_by', 'invoice_preview')
     list_per_page = 100
@@ -46,7 +46,7 @@ class ExpenseAdmin(admin.ModelAdmin):
             'fields': ('title', 'amount', 'category', 'vendor', 'description','payment_method' ,'invoice', 'invoice_preview', 'date')
         }),
         ('Meta Information', {
-            'fields': ('created_by', 'created_at'),
+            'fields': ('created_by','paid_by', 'created_at'),
             'classes': ('collapse',),
         }),
     )

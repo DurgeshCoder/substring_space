@@ -10,6 +10,8 @@ class ExpenseCategory(models.Model):
 
     def __str__(self):
         return self.name
+    class Meta:
+        verbose_name_plural = "Categories"
     
 
 # Vendor Model
@@ -39,11 +41,11 @@ class Expense(models.Model):
     vendor = models.ForeignKey(Vendor, on_delete=models.SET_NULL, blank=True, null=True)
     description = models.TextField(blank=True, null=True)
     date = models.DateField()
-    created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
+    created_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='created_expenses')
     created_at = models.DateTimeField(auto_now_add=True)
     payment_method = models.ForeignKey(PaymentMethod, on_delete=models.SET_NULL, blank=True, null=True)
     invoice = models.FileField(upload_to='expenditure_invoices/', blank=True, null=True)  # ✅ Added invoice field
-    
+    paid_by=models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='paid_expenses')    
 
     def __str__(self):
         return f"{self.title} - {self.amount} INR"
