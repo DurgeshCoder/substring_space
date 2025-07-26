@@ -25,13 +25,13 @@ SECRET_KEY = 'django-insecure-ej@af*dg9nsa#cr9%y3*vcjb%2^%*#az0^j2e%%h12kfv_znh8
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
 
 # Application definition
 
 INSTALLED_APPS = [
-    
+
     'django.contrib.admin',
     'rangefilter',
     'django.contrib.auth',
@@ -39,7 +39,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'expenditure'
+    'ckeditor',
+    'expenditure',
+    'batches',
+    'common'
 ]
 
 MIDDLEWARE = [
@@ -81,7 +84,7 @@ WSGI_APPLICATION = 'space.wsgi.application'
 DATABASES = {
    'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'substring_space',
+        'NAME': 'substring_space_dev',
         'USER': 'root',
         'PASSWORD': 'root1234',
         'HOST': 'localhost',  # or your MySQL server IP
@@ -129,6 +132,7 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',  # Add your static files directory here
 ]
@@ -138,4 +142,26 @@ STATICFILES_DIRS = [
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+CKEDITOR_UPLOAD_PATH = "ck_uploads/"
+CKEDITOR_IMAGE_BACKEND = "pillow"
 
+
+CKEDITOR_CONFIGS = {
+    'default': {
+        'toolbar': 'Custom',
+        'toolbar_Custom': [
+            ['Bold', 'Italic', 'Underline'],
+            ['NumberedList', 'BulletedList'],  # ✅ list options
+            ['Link', 'Unlink'],
+            ['RemoveFormat', 'Source'],
+            ['Format', 'Font', 'FontSize'],
+            ['TextColor', 'BGColor','Image'],
+            ['JustifyLeft', 'JustifyCenter', 'JustifyRight'],
+        ],
+        'height': 300,
+        'width': '100%',
+    }
+}
+CSRF_TRUSTED_ORIGINS = [
+    'http://localhost:7979',
+]

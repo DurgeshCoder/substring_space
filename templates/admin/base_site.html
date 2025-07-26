@@ -1,4 +1,16 @@
-{% extends "admin/base_site.html" %} {% block extrahead %} {{ block.super }} 
+{% extends "admin/base_site.html" %}
 {% load static %}
+{% block title %} Substring Technologies Admin {% endblock %}
 
-{%endblock %}
+{% block branding %}
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}">
+        <img src="{% static 'images/substring_logo.png' %}" style="height: 32px; vertical-align: middle;" />
+        <span style="vertical-align: middle;"> Substring Technologies Admin</span>
+    </a>
+</h1>
+{% endblock %}
+
+
+{{ block.super }}
+

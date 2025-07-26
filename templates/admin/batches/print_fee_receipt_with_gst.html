@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+{% load static %}
+{% load custom_filters %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fee Receipt</title>
+    {% include 'header/common_header.html' %}
+    <style>
+        @media print {
+            .no-print { display: none; }
+            body { background: white !important; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-blue-100 min-h-screen p-6 print:bg-white print:p-0 text-sm">
+
+<div class="relative z-10 max-w-2xl mx-auto bg-white border border-gray-300 rounded-xl shadow-xl p-6 print:shadow-none print:border-none print:p-4">
+
+    <!-- Logo -->
+    <img src="{% static 'images/substring_logo.png' %}" class="w-20 mx-auto mb-3" />
+
+    <!-- Header -->
+    <div class="text-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">Substring Technologies</h1>
+        <p class="text-gray-600 text-xs">633/D/p-256 B R Dubey Enclave, Dhawa, Lucknow 226028</p>
+        <p class="text-gray-500 text-xs">📧 enquiries@substringtechnologies.com | 📞 +91-9839466732</p>
+        <p class="text-gray-500 text-xs">GSTIN: <strong>09ABKCS0196B1ZB</strong></p>
+        <hr class="mt-3 border-t-2 border-gray-200 w-24 mx-auto">
+    </div>
+
+    <!-- Receipt Info -->
+    <div class="mb-4 text-center">
+        <h2 class="text-xl font-semibold text-gray-700 underline underline-offset-4">FEE RECEIPT</h2>
+        <p class="text-xs text-gray-500 mt-1">Receipt No: <strong>#{{ payment.id }}</strong></p>
+        <p class="text-xs text-gray-500">Date: <strong>{{ payment.payment_date }}</strong></p>
+        <p class="text-xs text-gray-500">Student Id: <strong>{{  payment.enrollment.student.student_id }}</strong></p>
+    </div>
+
+    {% with base_amount=payment.amount|div:1.18 %}
+    {% with gst_amount=payment.amount|sub:base_amount %}
+    <!-- Payment Details -->
+    <div class="text-gray-800 text-sm space-y-2 mb-6">
+        <div class="flex justify-between">
+            <span class="font-medium">👨‍🎓 Student Name:</span>
+            <span>{{ payment.enrollment.student.name }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="font-medium">📘 Batch:</span>
+            <span>{{ payment.enrollment.batch.name }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="font-medium">💼 Base Amount (Excl. GST):</span>
+            <span>₹{{ base_amount|floatformat:2 }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="font-medium">🧾 GST (18%):</span>
+            <span>₹{{ gst_amount|floatformat:2 }}</span>
+        </div>
+        <div class="flex justify-between border-t pt-2">
+            <span class="font-bold text-base">💰 Total Paid (Incl. GST):</span>
+            <span class="font-bold text-base">₹{{ payment.amount|floatformat:2 }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="font-medium">💳 Payment Mode:</span>
+            <span>{{ payment.get_mode_display }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="font-medium">📝 Remarks:</span>
+            <span>{{ payment.remarks|default:"—" }}</span>
+        </div>
+    </div>
+    {% endwith %}
+    {% endwith %}
+
+    <!-- Footer Note -->
+    <div class="text-xs text-center text-gray-500 mb-8">
+        This is a computer-generated receipt. Please retain it for your records.
+    </div>
+
+    <!-- Authorized Signature -->
+    <div class="text-center mt-10">
+        <div class="border-t border-gray-400 h-0 w-48 mx-auto mb-1"></div>
+        <p class="text-gray-700 text-xs">Authorized Signature</p>
+    </div>
+
+    <!-- Print Button -->
+    <div class="text-center mt-6 no-print">
+        <button onclick="window.print()" class="bg-blue-700 hover:bg-blue-800 text-white font-semibold py-2 px-5 rounded shadow-sm transition text-sm">
+            🧾 Print Receipt
+        </button>
+    </div>
+</div>
+</body>
+</html>
