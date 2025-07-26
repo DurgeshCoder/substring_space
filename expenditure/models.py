@@ -1,5 +1,9 @@
-from django.db import models    
+import os
+
+from django.db import models
 from django.contrib.auth.models import User
+from django.dispatch import receiver
+
 
 # Create your models here.
 
@@ -51,3 +55,30 @@ class Expense(models.Model):
         return f"{self.title} - {self.amount} INR"
     
 
+# ✅ Delete old invoice file when expense updates invoice
+@receiver(models.signals.pre_save, sender=Expense)
+def auto_delete_old_invoice_on_update(sender, instance, **kwargs):
+    """Deletes old invoice file from filesystem when updating with new one."""
+    if not instance.pk:
+        return False  # Skip if this is a new object
+
+    try:
+        old_invoice = Expense.objects.get(pk=instance.pk).invoice
+    except Expense.DoesNotExist:
+        return False
+
+    new_invoice = instance.invoice
+    if old_invoice and old_invoice != new_invoice:
+        if os.path.isfile(old_invoice.path):
+            os.remove(old_invoice.path)
+
+            if not new_invoice:
+                if os.path.isfile(old_invoice.path):
+                    os.remove(old_invoice.path)
+
+
+@receiver(models.signals.post_delete, sender=Expense)
+def auto_delete_photo_on_delete(sender, instance, **kwargs):
+    """Deletes photo file from filesystem when Employee is deleted."""
+    if instance.invoice and os.path.isfile(instance.invoice.path):
+        os.remove(instance.invoice.path)

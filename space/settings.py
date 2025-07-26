@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'ckeditor',
     'expenditure',
     'batches',
+    'manage_emp',
     'common'
 ]
 
