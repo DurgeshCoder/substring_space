@@ -1,0 +1,19 @@
+/* Change top header background */
+#header {
+  background-color: #1d4ed8 !important; /* Example: Tailwind blue-700 */
+}
+
+/* Change header text color */
+#header .module h1 {
+  color: #ffffff !important;
+}
+
+/* Optional: Change sidebar background */
+#nav-sidebar {
+  background-color: #f1f5f9;
+}
+
+/* Optional: Change global background */
+body {
+  background-color: #f8fafc;
+}
