@@ -5,6 +5,7 @@ from django.db import models
 from django.dispatch import receiver
 from django.utils import timezone
 from decimal import Decimal
+from common.utils import TimestampedUploadTo
 
 
 class PositionChoices(models.TextChoices):
@@ -60,7 +61,7 @@ class Employee(models.Model):
     ifsc_code = models.CharField(max_length=20, blank=True, null=True)
 
     # ✅ Photo Field (Upload to media/employees/photos/)
-    photo = models.ImageField(upload_to="employees/photos/", blank=True, null=True)
+    photo = models.ImageField(upload_to=TimestampedUploadTo("employees/photos/"), blank=True, null=True)
 
     # System fields
     is_active = models.BooleanField(default=True)
