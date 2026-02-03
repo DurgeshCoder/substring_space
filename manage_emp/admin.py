@@ -20,6 +20,7 @@ class EmployeeAdmin(admin.ModelAdmin):
 
     photo_tag.short_description = 'Photo'
 
+
     list_display = (
         "photo_tag", "employee_id", "first_name", "last_name", "email",
         "phone", "aadhaar_number", "department", "monthly_salary",
@@ -30,7 +31,7 @@ class EmployeeAdmin(admin.ModelAdmin):
     list_filter = ("department", "is_active",'position')
     search_fields = ("employee_id", "first_name", "last_name", "email", "aadhaar_number")
     readonly_fields = ("created_at", "updated_at", "photo_preview")  # Adds readonly preview of photo
-    ordering = ("department", "first_name")
+    ordering = ('-created_at',)
 
     # Group fields neatly in the form
     fieldsets = (

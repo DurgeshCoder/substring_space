@@ -40,8 +40,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'ckeditor',
-    'expenditure',
+
     'batches',
+    'expenditure',
     'manage_emp',
     'common'
 ]
